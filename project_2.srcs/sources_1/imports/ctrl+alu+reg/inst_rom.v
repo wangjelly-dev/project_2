@@ -4,7 +4,7 @@ module inst_rom(          //指令存储器，定义inst_rom模块，之后在�
 );
     reg [31:0] inst_reg [0:1023];
     initial begin
-        $readmemh("C:/Users/JELLY/Downloads/ctrl+alu+reg/ctrl+alu+reg/inst.txt", inst_reg);
+        $readmemh("C:/Users/JELLY/Documents/deepseek-harness/default-workspace/vivado-debug/inst_clean.txt", inst_reg);
     end
     assign inst=inst_reg[addr];
 endmodule

@@ -43,6 +43,13 @@ module ctrl(
            reg_write=1;  
            reg_dst=0;  
            alu_op=4'b0000;
+        end
+
+        6'b001101:begin   //ORI = OR Immediate
+            alu_src=1;
+            reg_write=1;
+            reg_dst=0;
+            alu_op=4'b0011;
         end/*
         6'b100011:begin                     //lw
            reg_write=1;
