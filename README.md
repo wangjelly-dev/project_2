@@ -1,4 +1,4 @@
-# MIPS-CPU 小组作业
+# MIPS-CPU 
 
 ## 当前进度
 - [x] Vivado 工程搭建
