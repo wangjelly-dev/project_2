@@ -29,6 +29,7 @@ module ctrl(
         alu_src=0;
         case(funct)
             6'b100000:alu_op=4'b0000;   //add
+            6'b100001:alu_op=4'b0000;   //ADDU
             /*6'b100010:alu_op=4'b0001;   //sub
             6'b100100:alu_op=4'b0010;   //and
             6'b100101:alu_op=4'b0011;   //or
