@@ -16,6 +16,8 @@ module easy_cpu (
     wire [31:0] rdata2;
     wire [31:0] real_result;
     wire [31:0] inst;
+    wire [31:0] mem_rdata;
+    wire [31:0]write_back_data;
     pc_reg u_pc(
         .clk(clk),
         .rst_n(rst_n),
@@ -56,7 +58,7 @@ module easy_cpu (
         .rs(rs),
         .rt(rt),
         .rd(write_addr),
-        .write_data(real_result),
+        .write_data(write_back_data),
         .real_data1(alu_1),
         .real_data2(alu_2_)
     );
@@ -68,6 +70,16 @@ module easy_cpu (
         .shamt(shamt),
         .alu_result(real_result)
     );
+        data_mem u_data_mem(
+        .clk(clk),
+        .we(mem_write),
+        .re(mem_read),
+        .addr(real_result),
+        .wdata(alu_2_),
+        .rdata(mem_rdata)
+    );
+
+    assign write_back_data = mem_to_reg ? mem_rdata : real_result;
 
     
 endmodule

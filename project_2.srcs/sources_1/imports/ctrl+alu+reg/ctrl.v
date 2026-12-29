@@ -51,7 +51,7 @@ module ctrl(
             reg_write=1;
             reg_dst=0;
             alu_op=4'b0011;
-        end/*
+        end
         6'b100011:begin                     //lw
            reg_write=1;
            reg_dst=0;
@@ -64,7 +64,7 @@ module ctrl(
            mem_write=1;
            alu_src=1;
            alu_op=4'b0000;
-        end
+        end/*
         6'b000100:begin                     //beq
            branch=1;
         end

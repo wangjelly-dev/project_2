@@ -37,7 +37,7 @@ module tb_easy_cpu ();
         #100 rst_n=1;
         waiting(14);
         check_regs(5'd2,32'd11);//检查期望值与实际是否相等//（5'd寄存器号，32'd期望值）
-        check_regs(5'd3,32'd42);
+        check_regs(5'd3,32'd95);
         check_regs(5'd5,32'd53);
         check_regs(5'd6,32'd95);
         $display("[PASS] is %0d and [ERROR] is %0d",pass_cnt,fail_cnt);
