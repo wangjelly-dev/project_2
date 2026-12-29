@@ -36,10 +36,12 @@ module tb_easy_cpu ();
         $display("---SIM BEGIN---");
         #100 rst_n=1;
         waiting(14);
-        check_regs(5'd2,32'd11);//检查期望值与实际是否相等//（5'd寄存器号，32'd期望值）
-        check_regs(5'd3,32'd95);
-        check_regs(5'd5,32'd53);
-        check_regs(5'd6,32'd95);
+        check_regs(5'd1, 32'd1);
+        check_regs(5'd2, 32'd2);
+        check_regs(5'd3, 32'd0);
+        check_regs(5'd4, 32'd7);
+        check_regs(5'd5, 32'd123);
+        check_regs(5'd6, 32'd55);
         $display("[PASS] is %0d and [ERROR] is %0d",pass_cnt,fail_cnt);
         if(fail_cnt===0)begin
             $display("[PASS]it's ok");

@@ -34,7 +34,8 @@ module easy_cpu (
     assign rd=inst[15:11];
     assign shamt=inst[10:6];
     assign write_addr=(reg_dst)?rd:rt;
-    assign next_pc=pc+32'd4;
+   assign next_pc = pc + 32'd4 +
+                 ((branch && (alu_1 != alu_2_)) ? imm : 32'd0);
     ctrl u_ctrl(
         .inst(inst),
         .alu_op(alu_op),

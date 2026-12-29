@@ -64,13 +64,13 @@ module ctrl(
            mem_write=1;
            alu_src=1;
            alu_op=4'b0000;
-        end/*
-        6'b000100:begin                     //beq
-           branch=1;
         end
+        //6'b000100:begin                     //beq
+          // branch=1;
+        //end
         6'b000101:begin                    // bne
             branch=1;
-        end
+        end/*
         6'b000010:begin                    // j
             jump=1;
         end*/
