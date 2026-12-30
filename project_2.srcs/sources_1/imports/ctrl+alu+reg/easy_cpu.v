@@ -3,14 +3,14 @@ module easy_cpu (
     input wire rst_n
 );
     // ---------------- IF ----------------
-    wire [31:0] pc;
+    wire [31:0] pc;//线，连接端口，来传输信号。
     wire [31:0] pc_plus4;
     wire [31:0] if_instr;
     wire [31:0] inst;
 
-    assign pc_plus4 = pc + 32'd4;
-    pc_reg u_pc(
-        .clk(clk),
+    assign pc_plus4 = pc + 32'd4;//持续的赋值
+    pc_reg u_pc(//例化
+        .clk(clk),//输入或者输出端口（线）,位宽需要匹配。
         .rst_n(rst_n),
         .en(1'b1),
         .next_pc(pc_plus4),
@@ -27,12 +27,12 @@ module easy_cpu (
     if_id u_if_id(
         .clk(clk),
         .rst_n(rst_n),
-        .flush(1'b0),
+        .flush(1'b0),//无冒险，不停顿不冲刷
         .stall(1'b0),
         .inst_in(if_instr),
-        .pc4_in(pc_plus4),
+        .pc4_in(pc_plus4),//把当前IF指令的pc+4送进去（后一条指令）
         .inst_out(if_id_inst),
-        .pc4_out(if_id_pc4)
+        .pc4_out(if_id_pc4)//取出已经存好的pc+4（前一条指令）
     );
 
     // ---------------- ID ----------------
@@ -44,7 +44,7 @@ module easy_cpu (
     assign id_rd = if_id_inst[15:11];
 
     wire [3:0] id_alu_op;
-    wire id_reg_write;
+    wire id_reg_write;//在ID级产生控制信号如下
     wire id_reg_dst;
     wire id_alu_src;
     wire id_mem_to_reg;
@@ -67,7 +67,7 @@ module easy_cpu (
     );
 
     wire [31:0] id_imm;
-    imm_execute u_imm_execute(
+    imm_execute u_imm_execute(//立即数扩展：把一个32位指令送入imm_execute,根据指令类型输出扩展后的32位立即数
         .inst(if_id_inst),
         .imm(id_imm)
     );
