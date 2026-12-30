@@ -3,7 +3,7 @@
 <!--                                                         -->
 <!-- Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.   -->
 
-<Project Version="7" Minor="44" Path="D:/汪久琳/学习培养/CPU入门级资料/二阶段11-27.1月份/cpu小组作业/project_2/project_2.xpr">
+<Project Version="7" Minor="44" Path="D:/CPU_work/project_2/project_2.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="51bb2c5d0e3e4c258e2dfdede4c3daf8"/>
@@ -29,7 +29,7 @@
     <Option Name="IPUserFilesDir" Val="$PIPUSERFILESDIR"/>
     <Option Name="IPStaticSourceDir" Val="$PIPUSERFILESDIR/ipstatic"/>
     <Option Name="EnableBDX" Val="FALSE"/>
-    <Option Name="WTXSimLaunchSim" Val="25"/>
+    <Option Name="WTXSimLaunchSim" Val="28"/>
     <Option Name="WTModelSimLaunchSim" Val="0"/>
     <Option Name="WTQuestaLaunchSim" Val="0"/>
     <Option Name="WTIesLaunchSim" Val="0"/>
@@ -60,7 +60,7 @@
       <Filter Type="Srcs"/>
       <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/alu.v">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../ctrl+alu+reg/alu.v"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../汪久琳/学习培养/CPU入门级资料/二阶段11-27.1月份/cpu小组作业/ctrl+alu+reg/alu.v"/>
           <Attr Name="ImportTime" Val="1795949228"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -69,7 +69,7 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/ctrl.v">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../ctrl+alu+reg/ctrl.v"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../汪久琳/学习培养/CPU入门级资料/二阶段11-27.1月份/cpu小组作业/ctrl+alu+reg/ctrl.v"/>
           <Attr Name="ImportTime" Val="1796046842"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -83,9 +83,30 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+      <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/ex_mem.v">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/id_ex.v">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/if_id.v">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/imm_excute.v">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../ctrl+alu+reg/imm_excute.v"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../汪久琳/学习培养/CPU入门级资料/二阶段11-27.1月份/cpu小组作业/ctrl+alu+reg/imm_excute.v"/>
           <Attr Name="ImportTime" Val="1796994234"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -94,8 +115,15 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/inst_rom.v">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../ctrl+alu+reg/inst_rom.v"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../汪久琳/学习培养/CPU入门级资料/二阶段11-27.1月份/cpu小组作业/ctrl+alu+reg/inst_rom.v"/>
           <Attr Name="ImportTime" Val="1796904287"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/mem_wb.v">
+        <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -103,7 +131,7 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/pc_reg.v">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../ctrl+alu+reg/pc_reg.v"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../汪久琳/学习培养/CPU入门级资料/二阶段11-27.1月份/cpu小组作业/ctrl+alu+reg/pc_reg.v"/>
           <Attr Name="ImportTime" Val="1796904284"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -112,7 +140,7 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/reg_file.v">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../ctrl+alu+reg/reg_file.v"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../汪久琳/学习培养/CPU入门级资料/二阶段11-27.1月份/cpu小组作业/ctrl+alu+reg/reg_file.v"/>
           <Attr Name="ImportTime" Val="1795947914"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -121,7 +149,7 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/ctrl+alu+reg/easy_cpu.v">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../ctrl+alu+reg/easy_cpu.v"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../汪久琳/学习培养/CPU入门级资料/二阶段11-27.1月份/cpu小组作业/ctrl+alu+reg/easy_cpu.v"/>
           <Attr Name="ImportTime" Val="1796051744"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -144,7 +172,7 @@
       <Filter Type="Srcs"/>
       <File Path="$PSRCDIR/sim_1/imports/ctrl+alu+reg/tb_easy_cpu.v">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../ctrl+alu+reg/tb_easy_cpu.v"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../汪久琳/学习培养/CPU入门级资料/二阶段11-27.1月份/cpu小组作业/ctrl+alu+reg/tb_easy_cpu.v"/>
           <Attr Name="ImportTime" Val="1796131974"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>

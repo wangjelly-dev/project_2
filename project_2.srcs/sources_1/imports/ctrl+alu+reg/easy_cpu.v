@@ -2,85 +2,211 @@ module easy_cpu (
     input wire clk,
     input wire rst_n
 );
-    wire reg_write,mem_to_reg,mem_read,mem_write;
-    wire reg_dst,branch,jump,alu_src;
-    wire [4:0] shamt,rs,rt,rd,write_addr;
-    wire [3:0] alu_op;
-    wire [31:0] alu_1;
-    wire [31:0] alu_2;
-    wire [31:0] alu_2_;
-    wire [31:0] imm;
+    // ---------------- IF ----------------
     wire [31:0] pc;
-    wire [31:0] next_pc;
-    wire [31:0] rdata1;
-    wire [31:0] rdata2;
-    wire [31:0] real_result;
+    wire [31:0] pc_plus4;
+    wire [31:0] if_instr;
     wire [31:0] inst;
-    wire [31:0] mem_rdata;
-    wire [31:0]write_back_data;
+
+    assign pc_plus4 = pc + 32'd4;
     pc_reg u_pc(
         .clk(clk),
         .rst_n(rst_n),
-        .pc(pc),
-        .next_pc(next_pc),
-        .en(1'b1)
+        .en(1'b1),
+        .next_pc(pc_plus4),
+        .pc(pc)
     );
     inst_rom u_inst_rom(
         .addr(pc[11:2]),
-        .inst(inst)
+        .inst(if_instr)
     );
-    assign rs=inst[25:21];
-    assign rt=inst[20:16];
-    assign rd=inst[15:11];
-    assign shamt=inst[10:6];
-    assign write_addr=(reg_dst)?rd:rt;
-   assign next_pc = pc + 32'd4 +
-                 ((branch && (alu_1 != alu_2_)) ? imm : 32'd0);
+    assign inst = if_instr;
+
+    wire [31:0] if_id_inst;
+    wire [31:0] if_id_pc4;
+    if_id u_if_id(
+        .clk(clk),
+        .rst_n(rst_n),
+        .flush(1'b0),
+        .stall(1'b0),
+        .inst_in(if_instr),
+        .pc4_in(pc_plus4),
+        .inst_out(if_id_inst),
+        .pc4_out(if_id_pc4)
+    );
+
+    // ---------------- ID ----------------
+    wire [4:0] id_rs;
+    wire [4:0] id_rt;
+    wire [4:0] id_rd;
+    assign id_rs = if_id_inst[25:21];
+    assign id_rt = if_id_inst[20:16];
+    assign id_rd = if_id_inst[15:11];
+
+    wire [3:0] id_alu_op;
+    wire id_reg_write;
+    wire id_reg_dst;
+    wire id_alu_src;
+    wire id_mem_to_reg;
+    wire id_mem_read;
+    wire id_mem_write;
+    wire id_branch;
+    wire id_jump;
+
     ctrl u_ctrl(
-        .inst(inst),
-        .alu_op(alu_op),
-        .reg_write(reg_write),
-        .mem_to_reg(mem_to_reg),
-        .mem_write(mem_write),
-        .mem_read(mem_read),
-        .branch(branch),
-        .jump(jump),
-        .alu_src(alu_src),
-        .reg_dst(reg_dst)
+        .inst(if_id_inst),
+        .alu_op(id_alu_op),
+        .reg_write(id_reg_write),
+        .alu_src(id_alu_src),
+        .branch(id_branch),
+        .mem_to_reg(id_mem_to_reg),
+        .mem_read(id_mem_read),
+        .mem_write(id_mem_write),
+        .reg_dst(id_reg_dst),
+        .jump(id_jump)
     );
+
+    wire [31:0] id_imm;
     imm_execute u_imm_execute(
-        .inst(inst),
-        .imm(imm)
+        .inst(if_id_inst),
+        .imm(id_imm)
     );
+
+    wire [4:0] id_dest;
+    assign id_dest = id_reg_dst ? id_rd : id_rt;
+
+    wire [31:0] id_rdata1;
+    wire [31:0] id_rdata2;
+    wire [31:0] write_back_data;
+    wire [4:0]  mem_wb_dest;
+    wire        mem_wb_reg_write;
+
     reg_file u_reg_file(
         .clk(clk),
         .rst_n(rst_n),
-        .we(reg_write),
-        .rs(rs),
-        .rt(rt),
-        .rd(write_addr),
+        .rs(id_rs),
+        .rt(id_rt),
+        .rd(mem_wb_dest),
+        .we(mem_wb_reg_write),
         .write_data(write_back_data),
-        .real_data1(alu_1),
-        .real_data2(alu_2_)
+        .real_data1(id_rdata1),
+        .real_data2(id_rdata2)
     );
-    assign alu_2=(alu_src)?imm:alu_2_;
+
+    // ---------------- ID/EX ----------------
+    wire [31:0] id_ex_pc4;
+    wire [31:0] id_ex_rs_val;
+    wire [31:0] id_ex_rt_val;
+    wire [31:0] id_ex_imm;
+    wire [4:0]  id_ex_rs;
+    wire [4:0]  id_ex_rt;
+    wire [4:0]  id_ex_dest;
+    wire        id_ex_reg_write;
+    wire        id_ex_mem_to_reg;
+    wire        id_ex_mem_read;
+    wire        id_ex_mem_write;
+    wire        id_ex_alu_src;
+    wire [3:0]  id_ex_alu_op;
+
+    id_ex u_id_ex(
+        .clk(clk),
+        .rst_n(rst_n),
+        .clear(1'b0),
+        .pc4_in(if_id_pc4),
+        .rs_val_in(id_rdata1),
+        .rt_val_in(id_rdata2),
+        .imm_in(id_imm),
+        .rs_in(id_rs),
+        .rt_in(id_rt),
+        .dest_in(id_dest),
+        .reg_write_in(id_reg_write),
+        .mem_to_reg_in(id_mem_to_reg),
+        .mem_read_in(id_mem_read),
+        .mem_write_in(id_mem_write),
+        .alu_src_in(id_alu_src),
+        .alu_op_in(id_alu_op),
+        .pc4_out(id_ex_pc4),
+        .rs_val_out(id_ex_rs_val),
+        .rt_val_out(id_ex_rt_val),
+        .imm_out(id_ex_imm),
+        .rs_out(id_ex_rs),
+        .rt_out(id_ex_rt),
+        .dest_out(id_ex_dest),
+        .reg_write_out(id_ex_reg_write),
+        .mem_to_reg_out(id_ex_mem_to_reg),
+        .mem_read_out(id_ex_mem_read),
+        .mem_write_out(id_ex_mem_write),
+        .alu_src_out(id_ex_alu_src),
+        .alu_op_out(id_ex_alu_op)
+    );
+
+    // ---------------- EX ----------------
+    wire [31:0] ex_alu_b;
+    wire [31:0] real_result;
+
+    assign ex_alu_b = id_ex_alu_src ? id_ex_imm : id_ex_rt_val;
     alu u_alu(
-        .alu_op(alu_op),
-        .alu_a(alu_1),
-        .alu_b(alu_2),
-        .shamt(shamt),
+        .alu_op(id_ex_alu_op),
+        .alu_a(id_ex_rs_val),
+        .alu_b(ex_alu_b),
+        .shamt(5'b00000),
         .alu_result(real_result)
     );
-        data_mem u_data_mem(
+
+    // ---------------- EX/MEM ----------------
+    wire [31:0] ex_mem_alu_result;
+    wire [31:0] ex_mem_wdata;
+    wire [4:0]  ex_mem_dest;
+    wire        ex_mem_reg_write;
+    wire        ex_mem_mem_to_reg;
+    wire        ex_mem_mem_read;
+    wire        ex_mem_mem_write;
+
+    ex_mem u_ex_mem(
         .clk(clk),
-        .we(mem_write),
-        .re(mem_read),
-        .addr(real_result),
-        .wdata(alu_2_),
+        .rst_n(rst_n),
+        .alu_result_in(real_result),
+        .wdata_in(id_ex_rt_val),
+        .dest_in(id_ex_dest),
+        .reg_write_in(id_ex_reg_write),
+        .mem_to_reg_in(id_ex_mem_to_reg),
+        .mem_read_in(id_ex_mem_read),
+        .mem_write_in(id_ex_mem_write),
+        .alu_result_out(ex_mem_alu_result),
+        .wdata_out(ex_mem_wdata),
+        .dest_out(ex_mem_dest),
+        .reg_write_out(ex_mem_reg_write),
+        .mem_to_reg_out(ex_mem_mem_to_reg),
+        .mem_read_out(ex_mem_mem_read),
+        .mem_write_out(ex_mem_mem_write)
+    );
+
+    // ---------------- MEM ----------------
+    wire [31:0] mem_rdata;
+    data_mem u_data_mem(
+        .clk(clk),
+        .we(ex_mem_mem_write),
+        .re(ex_mem_mem_read),
+        .addr(ex_mem_alu_result),
+        .wdata(ex_mem_wdata),
         .rdata(mem_rdata)
     );
 
-    assign write_back_data = mem_to_reg ? mem_rdata : real_result;
+    // ---------------- MEM/WB ----------------
+    mem_wb u_mem_wb(
+        .clk(clk),
+        .rst_n(rst_n),
+        .alu_result_in(ex_mem_alu_result),
+        .mem_rdata_in(mem_rdata),
+        .mem_to_reg_in(ex_mem_mem_to_reg),
+        .reg_write_in(ex_mem_reg_write),
+        .dest_in(ex_mem_dest),
+        .write_data_out(write_back_data),
+        .reg_write_out(mem_wb_reg_write),
+        .dest_out(mem_wb_dest)
+    );
 
-    
+    // compatibility names for the existing debug display
+    wire reg_write;
+    assign reg_write = mem_wb_reg_write;
 endmodule
