@@ -12,14 +12,14 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0fs"></ZoomStartTime>
-      <ZoomEndTime time="183501fs"></ZoomEndTime>
-      <Cursor1Time time="15000fs"></Cursor1Time>
+      <ZoomEndTime time="377501fs"></ZoomEndTime>
+      <Cursor1Time time="880000fs"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="195"></NameColumnWidth>
-      <ValueColumnWidth column_width="139"></ValueColumnWidth>
+      <NameColumnWidth column_width="255"></NameColumnWidth>
+      <ValueColumnWidth column_width="133"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="19" />
+   <WVObjectSize size="24" />
    <wvobject fp_name="/tb_easy_cpu/clk" type="logic">
       <obj_property name="ElementShortName">clk</obj_property>
       <obj_property name="ObjectShortName">clk</obj_property>
@@ -36,14 +36,6 @@
       <obj_property name="ElementShortName">fail_cnt[31:0]</obj_property>
       <obj_property name="ObjectShortName">fail_cnt[31:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/clk" type="logic">
-      <obj_property name="ElementShortName">clk</obj_property>
-      <obj_property name="ObjectShortName">clk</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/rst_n" type="logic">
-      <obj_property name="ElementShortName">rst_n</obj_property>
-      <obj_property name="ObjectShortName">rst_n</obj_property>
-   </wvobject>
    <wvobject fp_name="/tb_easy_cpu/u_cpu/reg_write" type="logic">
       <obj_property name="ElementShortName">reg_write</obj_property>
       <obj_property name="ObjectShortName">reg_write</obj_property>
@@ -55,6 +47,7 @@
    <wvobject fp_name="/tb_easy_cpu/u_cpu/real_result" type="array">
       <obj_property name="ElementShortName">real_result[31:0]</obj_property>
       <obj_property name="ObjectShortName">real_result[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_easy_cpu/u_cpu/inst" type="array">
       <obj_property name="ElementShortName">inst[31:0]</obj_property>
@@ -63,10 +56,6 @@
    <wvobject fp_name="/tb_easy_cpu/u_cpu/if_id_inst" type="array">
       <obj_property name="ElementShortName">if_id_inst[31:0]</obj_property>
       <obj_property name="ObjectShortName">if_id_inst[31:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/real_result" type="array">
-      <obj_property name="ElementShortName">real_result[31:0]</obj_property>
-      <obj_property name="ObjectShortName">real_result[31:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_easy_cpu/u_cpu/id_ex_reg_write" type="logic">
       <obj_property name="ElementShortName">id_ex_reg_write</obj_property>
@@ -83,6 +72,7 @@
    <wvobject fp_name="/tb_easy_cpu/u_cpu/ex_mem_wdata" type="array">
       <obj_property name="ElementShortName">ex_mem_wdata[31:0]</obj_property>
       <obj_property name="ObjectShortName">ex_mem_wdata[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_easy_cpu/u_cpu/mem_wb_dest" type="array">
       <obj_property name="ElementShortName">mem_wb_dest[4:0]</obj_property>
@@ -95,5 +85,42 @@
    <wvobject fp_name="/tb_easy_cpu/u_cpu/write_back_data" type="array">
       <obj_property name="ElementShortName">write_back_data[31:0]</obj_property>
       <obj_property name="ObjectShortName">write_back_data[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/u_reg_file/rs" type="array">
+      <obj_property name="ElementShortName">rs[4:0]</obj_property>
+      <obj_property name="ObjectShortName">rs[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/u_reg_file/rt" type="array">
+      <obj_property name="ElementShortName">rt[4:0]</obj_property>
+      <obj_property name="ObjectShortName">rt[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/u_reg_file/rd" type="array">
+      <obj_property name="ElementShortName">rd[4:0]</obj_property>
+      <obj_property name="ObjectShortName">rd[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/u_reg_file/write_data" type="array">
+      <obj_property name="ElementShortName">write_data[31:0]</obj_property>
+      <obj_property name="ObjectShortName">write_data[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/u_reg_file/real_data1" type="array">
+      <obj_property name="ElementShortName">real_data1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">real_data1[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/u_reg_file/real_data2" type="array">
+      <obj_property name="ElementShortName">real_data2[31:0]</obj_property>
+      <obj_property name="ObjectShortName">real_data2[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/u_reg_file/i" type="array">
+      <obj_property name="ElementShortName">i[31:0]</obj_property>
+      <obj_property name="ObjectShortName">i[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/ex_mem_alu_result" type="array">
+      <obj_property name="ElementShortName">ex_mem_alu_result[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ex_mem_alu_result[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
 </wave_config>

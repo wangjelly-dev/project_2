@@ -93,6 +93,16 @@ module easy_cpu (
         .real_data2(id_rdata2)
     );
 
+    //WB->ID bypass
+    wire [31:0]id_rs_val;
+    wire [31:0]id_rt_val;
+
+    assign id_rs_val=(mem_wb_reg_write &&(mem_wb_dest!=5'd0)
+    &&(mem_wb_dest==id_rs))?write_back_data:id_rdata1;
+
+    assign id_rt_val=(mem_wb_reg_write&&(mem_wb_dest!=5'd0)
+    &&(mem_wb_dest==id_rt))?write_back_data:id_rdata2;
+
     // ---------------- ID/EX ----------------
     wire [31:0] id_ex_pc4;
     wire [31:0] id_ex_rs_val;
@@ -113,8 +123,8 @@ module easy_cpu (
         .rst_n(rst_n),
         .clear(1'b0),
         .pc4_in(if_id_pc4),
-        .rs_val_in(id_rdata1),
-        .rt_val_in(id_rdata2),
+        .rs_val_in(id_rs_val),
+        .rt_val_in(id_rt_val),
         .imm_in(id_imm),
         .rs_in(id_rs),
         .rt_in(id_rt),
@@ -143,11 +153,15 @@ module easy_cpu (
     // ---------------- EX ----------------
     wire [31:0] ex_alu_b;
     wire [31:0] real_result;
+    wire  exm_a_hit,exm_b_hit;//声明前递信号
+    wire  mwb_a_hit,mwb_b_hit;
+    wire [31:0] ex_rs_val;
+    wire [31:0] ex_rt_val;
 
-    assign ex_alu_b = id_ex_alu_src ? id_ex_imm : id_ex_rt_val;
+    assign ex_alu_b = id_ex_alu_src ? id_ex_imm : ex_rt_val;
     alu u_alu(
         .alu_op(id_ex_alu_op),
-        .alu_a(id_ex_rs_val),
+        .alu_a(ex_rs_val),
         .alu_b(ex_alu_b),
         .shamt(5'b00000),
         .alu_result(real_result)
@@ -166,7 +180,7 @@ module easy_cpu (
         .clk(clk),
         .rst_n(rst_n),
         .alu_result_in(real_result),
-        .wdata_in(id_ex_rt_val),
+        .wdata_in(ex_rt_val),
         .dest_in(id_ex_dest),
         .reg_write_in(id_ex_reg_write),
         .mem_to_reg_in(id_ex_mem_to_reg),
@@ -180,6 +194,24 @@ module easy_cpu (
         .mem_read_out(ex_mem_mem_read),
         .mem_write_out(ex_mem_mem_write)
     );
+
+    assign exm_a_hit = ex_mem_reg_write && (ex_mem_dest != 5'd0)
+                     && (ex_mem_dest == id_ex_rs);
+                     //dest是上一条指令的写地址
+                     //rs/rt是当前指令的读地址
+    ////比较两个地址编号相等-》数据冒险-》前递
+    assign exm_b_hit = ex_mem_reg_write && (ex_mem_dest != 5'd0)
+                     && (ex_mem_dest == id_ex_rt);
+    assign mwb_a_hit = mem_wb_reg_write && (mem_wb_dest != 5'd0)
+                     && (mem_wb_dest == id_ex_rs);
+    assign mwb_b_hit = mem_wb_reg_write && (mem_wb_dest != 5'd0)
+                     && (mem_wb_dest == id_ex_rt);
+
+    assign ex_rs_val = exm_a_hit ? ex_mem_alu_result :
+                       mwb_a_hit ? write_back_data : id_ex_rs_val;
+
+    assign ex_rt_val = exm_b_hit ? ex_mem_alu_result :
+                       mwb_b_hit ? write_back_data : id_ex_rt_val;
 
     // ---------------- MEM ----------------
     wire [31:0] mem_rdata;
