@@ -209,4 +209,6 @@ module easy_cpu (
     // compatibility names for the existing debug display
     wire reg_write;
     assign reg_write = mem_wb_reg_write;
+
+
 endmodule

@@ -36,6 +36,12 @@ module tb_easy_cpu ();
         $display("---SIM BEGIN---");
         #100 rst_n=1;
         waiting(40);
+        $display("r1=%0d r2=%0d r3=%0d r4=%0d r5=%0d",
+         u_cpu.u_reg_file.regs[1],
+         u_cpu.u_reg_file.regs[2],
+         u_cpu.u_reg_file.regs[3],
+         u_cpu.u_reg_file.regs[4],
+         u_cpu.u_reg_file.regs[5]);
     check_regs(5'd1, 32'd10);
     check_regs(5'd2, 32'd20);
     check_regs(5'd3, 32'd30);

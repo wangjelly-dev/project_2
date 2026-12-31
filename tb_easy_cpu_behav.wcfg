@@ -12,14 +12,14 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0fs"></ZoomStartTime>
-      <ZoomEndTime time="316291fs"></ZoomEndTime>
-      <Cursor1Time time="0fs"></Cursor1Time>
+      <ZoomEndTime time="183501fs"></ZoomEndTime>
+      <Cursor1Time time="15000fs"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="167"></NameColumnWidth>
-      <ValueColumnWidth column_width="102"></ValueColumnWidth>
+      <NameColumnWidth column_width="195"></NameColumnWidth>
+      <ValueColumnWidth column_width="139"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="30" />
+   <WVObjectSize size="19" />
    <wvobject fp_name="/tb_easy_cpu/clk" type="logic">
       <obj_property name="ElementShortName">clk</obj_property>
       <obj_property name="ObjectShortName">clk</obj_property>
@@ -48,89 +48,9 @@
       <obj_property name="ElementShortName">reg_write</obj_property>
       <obj_property name="ObjectShortName">reg_write</obj_property>
    </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/mem_to_reg" type="logic">
-      <obj_property name="ElementShortName">mem_to_reg</obj_property>
-      <obj_property name="ObjectShortName">mem_to_reg</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/mem_read" type="logic">
-      <obj_property name="ElementShortName">mem_read</obj_property>
-      <obj_property name="ObjectShortName">mem_read</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/mem_write" type="logic">
-      <obj_property name="ElementShortName">mem_write</obj_property>
-      <obj_property name="ObjectShortName">mem_write</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/reg_dst" type="logic">
-      <obj_property name="ElementShortName">reg_dst</obj_property>
-      <obj_property name="ObjectShortName">reg_dst</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/branch" type="logic">
-      <obj_property name="ElementShortName">branch</obj_property>
-      <obj_property name="ObjectShortName">branch</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/jump" type="logic">
-      <obj_property name="ElementShortName">jump</obj_property>
-      <obj_property name="ObjectShortName">jump</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/alu_src" type="logic">
-      <obj_property name="ElementShortName">alu_src</obj_property>
-      <obj_property name="ObjectShortName">alu_src</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/shamt" type="array">
-      <obj_property name="ElementShortName">shamt[4:0]</obj_property>
-      <obj_property name="ObjectShortName">shamt[4:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/rs" type="array">
-      <obj_property name="ElementShortName">rs[4:0]</obj_property>
-      <obj_property name="ObjectShortName">rs[4:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/rt" type="array">
-      <obj_property name="ElementShortName">rt[4:0]</obj_property>
-      <obj_property name="ObjectShortName">rt[4:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/rd" type="array">
-      <obj_property name="ElementShortName">rd[4:0]</obj_property>
-      <obj_property name="ObjectShortName">rd[4:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/write_addr" type="array">
-      <obj_property name="ElementShortName">write_addr[4:0]</obj_property>
-      <obj_property name="ObjectShortName">write_addr[4:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/alu_op" type="array">
-      <obj_property name="ElementShortName">alu_op[3:0]</obj_property>
-      <obj_property name="ObjectShortName">alu_op[3:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/alu_1" type="array">
-      <obj_property name="ElementShortName">alu_1[31:0]</obj_property>
-      <obj_property name="ObjectShortName">alu_1[31:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/alu_2" type="array">
-      <obj_property name="ElementShortName">alu_2[31:0]</obj_property>
-      <obj_property name="ObjectShortName">alu_2[31:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/alu_2_" type="array">
-      <obj_property name="ElementShortName">alu_2_[31:0]</obj_property>
-      <obj_property name="ObjectShortName">alu_2_[31:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/imm" type="array">
-      <obj_property name="ElementShortName">imm[31:0]</obj_property>
-      <obj_property name="ObjectShortName">imm[31:0]</obj_property>
-   </wvobject>
    <wvobject fp_name="/tb_easy_cpu/u_cpu/pc" type="array">
       <obj_property name="ElementShortName">pc[31:0]</obj_property>
       <obj_property name="ObjectShortName">pc[31:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/next_pc" type="array">
-      <obj_property name="ElementShortName">next_pc[31:0]</obj_property>
-      <obj_property name="ObjectShortName">next_pc[31:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/rdata1" type="array">
-      <obj_property name="ElementShortName">rdata1[31:0]</obj_property>
-      <obj_property name="ObjectShortName">rdata1[31:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_easy_cpu/u_cpu/rdata2" type="array">
-      <obj_property name="ElementShortName">rdata2[31:0]</obj_property>
-      <obj_property name="ObjectShortName">rdata2[31:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_easy_cpu/u_cpu/real_result" type="array">
       <obj_property name="ElementShortName">real_result[31:0]</obj_property>
@@ -139,5 +59,41 @@
    <wvobject fp_name="/tb_easy_cpu/u_cpu/inst" type="array">
       <obj_property name="ElementShortName">inst[31:0]</obj_property>
       <obj_property name="ObjectShortName">inst[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/if_id_inst" type="array">
+      <obj_property name="ElementShortName">if_id_inst[31:0]</obj_property>
+      <obj_property name="ObjectShortName">if_id_inst[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/real_result" type="array">
+      <obj_property name="ElementShortName">real_result[31:0]</obj_property>
+      <obj_property name="ObjectShortName">real_result[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/id_ex_reg_write" type="logic">
+      <obj_property name="ElementShortName">id_ex_reg_write</obj_property>
+      <obj_property name="ObjectShortName">id_ex_reg_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/id_ex_dest" type="array">
+      <obj_property name="ElementShortName">id_ex_dest[4:0]</obj_property>
+      <obj_property name="ObjectShortName">id_ex_dest[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/ex_mem_mem_write" type="logic">
+      <obj_property name="ElementShortName">ex_mem_mem_write</obj_property>
+      <obj_property name="ObjectShortName">ex_mem_mem_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/ex_mem_wdata" type="array">
+      <obj_property name="ElementShortName">ex_mem_wdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ex_mem_wdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/mem_wb_dest" type="array">
+      <obj_property name="ElementShortName">mem_wb_dest[4:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_wb_dest[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/mem_wb_reg_write" type="logic">
+      <obj_property name="ElementShortName">mem_wb_reg_write</obj_property>
+      <obj_property name="ObjectShortName">mem_wb_reg_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_easy_cpu/u_cpu/write_back_data" type="array">
+      <obj_property name="ElementShortName">write_back_data[31:0]</obj_property>
+      <obj_property name="ObjectShortName">write_back_data[31:0]</obj_property>
    </wvobject>
 </wave_config>
