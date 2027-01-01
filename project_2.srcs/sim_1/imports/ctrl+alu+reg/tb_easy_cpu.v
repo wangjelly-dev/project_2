@@ -42,12 +42,18 @@ module tb_easy_cpu ();
          u_cpu.u_reg_file.regs[3],
          u_cpu.u_reg_file.regs[4],
          u_cpu.u_reg_file.regs[5]);
-         check_regs(5'd1, 32'd1);
-check_regs(5'd2, 32'd2);
-check_regs(5'd3, 32'd0);
-check_regs(5'd4, 32'd7);
-check_regs(5'd5, 32'd123);
-check_regs(5'd6, 32'd55);
+        
+check_regs(5'd1, 32'd5);
+check_regs(5'd2, 32'd3);
+check_regs(5'd3, 32'd8);
+check_regs(5'd4, 32'd8);
+check_regs(5'd5, 32'd13);
+check_regs(5'd6, 32'd0);
+check_regs(5'd7, 32'd7);
+check_regs(5'd8, 32'd0);
+check_regs(5'd9, 32'd9);
+check_regs(5'd10, 32'd10);
+check_regs(5'd11, 32'd11);
         $display("[PASS] is %0d and [ERROR] is %0d",pass_cnt,fail_cnt);
         if(fail_cnt===0)begin
             $display("[PASS]it's ok");

@@ -9,6 +9,13 @@ module easy_cpu (
     wire [31:0] inst;
 
     assign pc_plus4 = pc + 32'd4;//持续的赋值
+
+    wire load_use;//下一拍load_use=0,被保持的信号指令才进入ID/EX，LW的结果MEM/WB，
+                  //可以通过MEM/WB-》EX前递
+    wire id_ex_branch;
+    wire branch_taken;
+    wire [31:0] branch_target;
+    
     pc_reg u_pc(//例化
         .clk(clk),//输入或者输出端口（线）,位宽需要匹配。
         .rst_n(rst_n),
@@ -16,12 +23,6 @@ module easy_cpu (
         .next_pc(branch_taken ? branch_target : pc_plus4),
         .pc(pc)
     );
-
-    wire load_use;//下一拍load_use=0,被保持的信号指令才进入ID/EX，LW的结果MEM/WB，
-                  //可以通过MEM/WB-》EX前递
-    wire id_ex_branch;
-    wire branch_taken;
-    wire [31:0] branch_target;
 
     inst_rom u_inst_rom(
         .addr(pc[11:2]),
