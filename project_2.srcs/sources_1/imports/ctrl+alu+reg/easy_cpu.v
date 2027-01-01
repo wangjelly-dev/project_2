@@ -12,7 +12,7 @@ module easy_cpu (
     pc_reg u_pc(//例化
         .clk(clk),//输入或者输出端口（线）,位宽需要匹配。
         .rst_n(rst_n),
-        .en(1'b1),
+        .en(~load_use),
         .next_pc(pc_plus4),
         .pc(pc)
     );
@@ -28,7 +28,7 @@ module easy_cpu (
         .clk(clk),
         .rst_n(rst_n),
         .flush(1'b0),//无冒险，不停顿不冲刷
-        .stall(1'b0),
+        .stall(load_use),
         .inst_in(if_instr),
         .pc4_in(pc_plus4),//把当前IF指令的pc+4送进去（后一条指令）
         .inst_out(if_id_inst),
@@ -117,11 +117,13 @@ module easy_cpu (
     wire        id_ex_mem_write;
     wire        id_ex_alu_src;
     wire [3:0]  id_ex_alu_op;
+    wire load_use;//下一拍load_use=0,被保持的信号指令才进入ID/EX，LW的结果MEM/WB，
+                  //可以通过MEM/WB-》EX前递
 
     id_ex u_id_ex(
         .clk(clk),
         .rst_n(rst_n),
-        .clear(1'b0),
+        .clear(load_use),//停顿那一拍：pc不变，IF/ID保持当前指令，ID/EX清空，下一拍进EX的是气泡
         .pc4_in(if_id_pc4),
         .rs_val_in(id_rs_val),
         .rt_val_in(id_rt_val),
@@ -149,6 +151,12 @@ module easy_cpu (
         .alu_src_out(id_ex_alu_src),
         .alu_op_out(id_ex_alu_op)
     );
+    //数据冒险
+    assign load_use = id_ex_mem_read && (id_ex_dest != 5'd0)
+    &&((id_ex_dest ==id_rs)||(id_ex_dest==id_rt)); 
+    //现在 EX 级是 LW，而且 LW 要写的寄存器，正好是现在 ID 级指令要读的 rs 或 rt
+//数据还没从内存出来，后面的指令不能马上进 EX
+//load_use=1，停一拍
 
     // ---------------- EX ----------------
     wire [31:0] ex_alu_b;
