@@ -13,9 +13,16 @@ module easy_cpu (
         .clk(clk),//输入或者输出端口（线）,位宽需要匹配。
         .rst_n(rst_n),
         .en(~load_use),
-        .next_pc(pc_plus4),
+        .next_pc(branch_taken ? branch_target : pc_plus4),
         .pc(pc)
     );
+
+    wire load_use;//下一拍load_use=0,被保持的信号指令才进入ID/EX，LW的结果MEM/WB，
+                  //可以通过MEM/WB-》EX前递
+    wire id_ex_branch;
+    wire branch_taken;
+    wire [31:0] branch_target;
+
     inst_rom u_inst_rom(
         .addr(pc[11:2]),
         .inst(if_instr)
@@ -27,7 +34,7 @@ module easy_cpu (
     if_id u_if_id(
         .clk(clk),
         .rst_n(rst_n),
-        .flush(1'b0),//无冒险，不停顿不冲刷
+        .flush(branch_taken),//无冒险，不停顿不冲刷//BNE跳转则清空IF/ID和ID/EX寄存器的两条错误指令（完整两级冲刷）
         .stall(load_use),
         .inst_in(if_instr),
         .pc4_in(pc_plus4),//把当前IF指令的pc+4送进去（后一条指令）
@@ -117,14 +124,13 @@ module easy_cpu (
     wire        id_ex_mem_write;
     wire        id_ex_alu_src;
     wire [3:0]  id_ex_alu_op;
-    wire load_use;//下一拍load_use=0,被保持的信号指令才进入ID/EX，LW的结果MEM/WB，
-                  //可以通过MEM/WB-》EX前递
+   
 
     id_ex u_id_ex(
         .clk(clk),
         .rst_n(rst_n),
-        .clear(load_use),//停顿那一拍：pc不变，IF/ID保持当前指令，ID/EX清空，下一拍进EX的是气泡
-        .pc4_in(if_id_pc4),
+        .clear(load_use||branch_taken),//停顿那一拍：pc不变，IF/ID保持当前指令，ID/EX清空，下一拍进EX的是气泡
+        .pc4_in(if_id_pc4),            //BNE跳转ID/EX清成气泡，丢弃ID已经译码的指令
         .rs_val_in(id_rs_val),
         .rt_val_in(id_rt_val),
         .imm_in(id_imm),
@@ -149,7 +155,9 @@ module easy_cpu (
         .mem_read_out(id_ex_mem_read),
         .mem_write_out(id_ex_mem_write),
         .alu_src_out(id_ex_alu_src),
-        .alu_op_out(id_ex_alu_op)
+        .alu_op_out(id_ex_alu_op),
+        .branch_in(id_branch),
+        .branch_out(id_ex_branch)
     );
     //数据冒险
     assign load_use = id_ex_mem_read && (id_ex_dest != 5'd0)
@@ -174,6 +182,10 @@ module easy_cpu (
         .shamt(5'b00000),
         .alu_result(real_result)
     );
+
+   
+    assign branch_target = id_ex_pc4 + id_ex_imm;
+    assign branch_taken = id_ex_branch && (ex_rs_val != ex_rt_val);
 
     // ---------------- EX/MEM ----------------
     wire [31:0] ex_mem_alu_result;
